@@ -18,6 +18,7 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const { stripeWebhook } = require('./controllers/paymentController');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Connect to MongoDB (Section 3.2 / 5)
 connectDB();
