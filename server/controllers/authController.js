@@ -112,10 +112,15 @@ const login = async (req, res, next) => {
  */
 const logout = async (req, res, next) => {
   try {
+    // Must match the same secure/sameSite options used when the cookie was
+    // set (see setTokenCookie in generateToken.js), otherwise the browser
+    // won't recognize this as clearing the same cookie.
+    const isProduction = process.env.COOKIE_SECURE === 'true';
+
     res.clearCookie('token', {
       httpOnly: true,
-      secure: process.env.COOKIE_SECURE === 'true',
-      sameSite: 'strict',
+      secure: isProduction,
+      sameSite: isProduction ? 'none' : 'lax',
     });
 
     return res.status(200).json({
